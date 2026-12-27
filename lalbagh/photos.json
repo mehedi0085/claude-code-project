@@ -69,49 +69,46 @@
    "id": "P04",
    "what": "পরী বিবির সমাধি, ১৯৬৭",
    "kind": "photo",
-   "commons": "File:Bibi Pari tomb.jpg"
+   "commons": "File:Bibi Pari tomb.jpg",
+   "file": "P04_Bibi_Pari_tomb.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Bibi_Pari_tomb.jpg",
+   "credit": "Roger Gwynn",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "1967",
+   "license_ok": true
   },
   {
    "id": "P06",
    "what": "লালবাগ কেল্লা, ১৯৬৭",
    "kind": "photo",
-   "commons": "File:Lalbagh fort. Dhaka (1967).jpg"
+   "commons": "File:Lalbagh fort. Dhaka (1967).jpg",
+   "file": "P06_Lalbagh_fort_Dhaka_1967_.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Lalbagh_fort._Dhaka_(1967).jpg",
+   "credit": "Roger Gwynn",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "1957",
+   "license_ok": true
   },
   {
    "id": "P07",
    "what": "দিওয়ান-ই-আম আর সমাধি",
    "kind": "photo",
-   "commons": "File:Diwan-i-Am and Tomb of Pari Bibi with Garden - North-western View - Lalbagh Fort Complex - Dhaka 2015-05-31 2732.JPG"
-  },
-  {
-   "id": "P08",
-   "what": "কেল্লার মসজিদ",
-   "kind": "photo",
-   "commons": "File:Lalbagh fort mosque 03.jpg"
-  },
-  {
-   "id": "P09",
-   "what": "মুঘল পানির নালা",
-   "kind": "photo",
-   "commons": "File:Mughal drainage system at Lalbagh Fort (01).jpg"
-  },
-  {
-   "id": "P10",
-   "what": "কেল্লার পানির ব্যবস্থা",
-   "kind": "photo",
-   "commons": "File:Water system of Lalbagh Fort.jpg"
+   "commons": "File:Diwan-i-Am and Tomb of Pari Bibi with Garden - North-western View - Lalbagh Fort Complex - Dhaka 2015-05-31 2732.JPG",
+   "file": "P07_Diwan_i_Am_and_Tomb_of_Pari_Bibi_with_Garden_Nor.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Diwan-i-Am_and_Tomb_of_Pari_Bibi_with_Garden_-_North-western_View_-_Lalbagh_Fort_Complex_-_Dhaka_2015-05-31_2732.JPG",
+   "credit": "Biswarup Ganguly",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "date": "2015-05-31 16:00:37",
+   "license_ok": true
   },
   {
    "id": "P11",
    "what": "বড় কাটরা, ডয়লি",
    "kind": "photo",
    "commons": "File:The Great Kuttra or Boro Katra by D'Oyly (1823).png"
-  },
-  {
-   "id": "P12",
-   "what": "ছোট কাটরা, ডয়লি, ১৮১৭",
-   "kind": "photo",
-   "commons": "File:The Small Kuttra with its enclosed Mosque, Dhaka (1817).jpg"
   },
   {
    "id": "P13",
@@ -132,10 +129,40 @@
    "commons": "File:Tomb of Pari Bibi inside.jpg"
   },
   {
+   "id": "P08",
+   "what": "কেল্লার মসজিদ",
+   "kind": "photo",
+   "commons": "File:Lalbagh fort mosque 03.jpg"
+  },
+  {
+   "id": "P12",
+   "what": "ছোট কাটরা, ডয়লি, ১৮১৭",
+   "kind": "photo",
+   "commons": "File:The Small Kuttra with its enclosed Mosque, Dhaka (1817).jpg"
+  },
+  {
+   "id": "P09",
+   "what": "মুঘল পানির নালা",
+   "kind": "photo",
+   "commons": "File:Mughal drainage system at Lalbagh Fort (01).jpg"
+  },
+  {
    "id": "P16",
    "what": "জাদুঘরের শিলালিপি",
    "kind": "photo",
    "commons": "File:Exhibit at Lalbagh Fort, Dhaka.jpg"
+  },
+  {
+   "id": "P18",
+   "what": "ঢাকার ভেতরের দৃশ্য, ডয়লি, ১৮১৪",
+   "kind": "photo",
+   "commons": "File:Part of the Interior of the City of Dacca.jpg"
+  },
+  {
+   "id": "P19",
+   "what": "কেল্লায় দর্শনার্থী",
+   "kind": "photo",
+   "commons": "File:Visiting Lalbagh Fort (49595932027).jpg"
   },
   {
    "id": "P17",
@@ -144,10 +171,78 @@
    "commons": "File:Lalbagh Fort North-East Gate.jpg"
   },
   {
-   "id": "P18",
-   "what": "ঢাকার ভেতরের দৃশ্য, ডয়লি, ১৮১৪",
+   "id": "P10",
+   "what": "কেল্লার পানির ব্যবস্থা",
    "kind": "photo",
-   "commons": "File:Part of the Interior of the City of Dacca.jpg"
+   "commons": "File:Water system of Lalbagh Fort.jpg"
+  }
+ ],
+ "variants": [
+  {
+   "id": "P07D",
+   "of": "P07",
+   "crop": [
+    0.0,
+    0.4,
+    0.3,
+    0.67
+   ],
+   "what": "দিওয়ান-ই-আম ও হাম্মামখানা"
+  },
+  {
+   "id": "P07T",
+   "of": "P07",
+   "crop": [
+    0.38,
+    0.26,
+    0.93,
+    0.7
+   ],
+   "what": "পরী বিবির সমাধি"
+  },
+  {
+   "id": "P07G",
+   "of": "P07",
+   "crop": [
+    0.56,
+    0.265,
+    0.72,
+    0.445
+   ],
+   "what": "সমাধির গম্বুজ"
+  },
+  {
+   "id": "P07W",
+   "of": "P07",
+   "crop": [
+    0.0,
+    0.12,
+    1.0,
+    0.88
+   ],
+   "what": "কেল্লার বাগান"
+  },
+  {
+   "id": "P03M",
+   "of": "P03",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "what": "সমাধির ছবি, হাতে লেখা পরিচয়সহ"
+  },
+  {
+   "id": "P02W",
+   "of": "P02",
+   "crop": [
+    0.0,
+    0.2,
+    0.42,
+    0.86
+   ],
+   "what": "ভাঙা দেয়াল, ডয়লির এচিং থেকে"
   }
  ]
 }

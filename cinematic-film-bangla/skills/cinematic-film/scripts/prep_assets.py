@@ -6,7 +6,8 @@
 
 photos.json:
   {"grade": "bw",
-   "photos": [{"id": "P01", "file": "first_flight.jpg", "kind": "photo", "crop": [0.1, 0, 0.9, 1], ...}]}
+   "photos": [{"id": "P01", "file": "first_flight.jpg", "kind": "photo", "crop": [0.1, 0, 0.9, 1], ...}],
+   "variants": [{"id": "P01D", "of": "P01", "crop": [0.4, 0.2, 0.7, 0.6]}]}   # optional: closer crops of a photo above
 
 grade: bw = neutral high-contrast black and white (archive), sepia = warm monochrome,
        natural = keep colour with one shared balance (your own photos, product shots, AI stills)
@@ -71,7 +72,8 @@ def prep_photos(proj, look):
     look = look or spec.get("grade", "bw")
     out = proj / "assets" / "prep" / "photos"; out.mkdir(parents=True, exist_ok=True)
     meta, missing = {}, []
-    for p in spec["photos"]:
+    by_id = {p["id"]: p for p in spec["photos"]}
+    for p in spec["photos"] + [{**by_id[v["of"]], "crop": None, **v} for v in spec.get("variants", [])]:
         src = proj / "assets" / "photos" / p["file"] if p.get("file") else None
         if not src or not src.exists():
             missing.append(f"{p['id']} ({p.get('file') or 'no file yet'})"); continue

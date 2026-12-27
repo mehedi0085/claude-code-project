@@ -55,6 +55,8 @@ def api(**params):
         except urllib.error.HTTPError as e:
             if e.code in (429, 503) and attempt < tries - 1:      # wait as long as the server asks
                 wait_as_asked(e, 3 * (attempt + 1)); continue
+            if e.code in (429, 503):
+                sys.exit("Wikimedia is busy. Finished images are kept; run the same command again in about 10 minutes.")
             raise
 
 
@@ -118,18 +120,39 @@ def download(url, dst):
             raise
 
 
+def commons_title(p):
+    return p["commons"] if p["commons"].startswith("File:") else "File:" + p["commons"]
+
+
+def info_cache(proj, title):
+    return proj / "assets" / "data" / f"commons_{re.sub(r'[^A-Za-z0-9]+', '_', title)[:80]}.json"
+
+
+def prefetch_info(proj, photos):
+    """File-page data for every photo still to fetch, up to 50 titles per request instead of one request each."""
+    want = [t for t in (commons_title(p) for p in photos if p.get("commons") and not p.get("license")) if not info_cache(proj, t).exists()]
+    for i in range(0, len(want), 50):
+        q = api(action="query", titles="|".join(want[i:i + 50]), **IIPROP).get("query") or {}
+        asked = {n["to"]: n["from"] for n in q.get("normalized", [])}
+        for page in q.get("pages", []):
+            if not page.get("missing"):
+                c = info_cache(proj, asked.get(page["title"], page["title"]))
+                c.parent.mkdir(parents=True, exist_ok=True); c.write_text(json.dumps(info(page), ensure_ascii=False))
+
+
 def cmd_get(a):
     proj = pathlib.Path(a.project)
     spec = json.loads((proj / "photos.json").read_text())
     dst_dir = proj / "assets" / "photos"; dst_dir.mkdir(parents=True, exist_ok=True)
     refused = 0
+    prefetch_info(proj, spec["photos"])
     for p in spec["photos"]:
         have = bool(p.get("file")) and (dst_dir / p["file"]).exists()
         if have and not a.force and (p.get("license") or not p.get("commons")):
             continue                     # downloaded and credited (or a local/url file the user credits by hand)
         if p.get("commons"):
-            title = p["commons"] if p["commons"].startswith("File:") else "File:" + p["commons"]
-            cache = proj / "assets" / "data" / f"commons_{re.sub(r'[^A-Za-z0-9]+', '_', title)[:80]}.json"
+            title = commons_title(p)
+            cache = info_cache(proj, title)
             if cache.exists():               # a busy server refused the file last time: no need to ask for its page again
                 d = json.loads(cache.read_text())
             else:

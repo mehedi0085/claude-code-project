@@ -47,14 +47,31 @@ def _hb_font(path):
 
 
 @functools.lru_cache(maxsize=4096)
+def _script_runs(text):
+    """[(start, run)]: Latin and an Indic script in one line are shaped apart, because HarfBuzz takes one script
+    per run and "CC বাংলা" would lose its vowel signs. Right-to-left text stays whole (its order is not ours to split)."""
+    if any(unicodedata.bidirectional(ch) in ("R", "AL") for ch in text):
+        return [(0, text)]
+    runs, start, kind = [], 0, None
+    for i, ch in enumerate(text):
+        k = None if unicodedata.category(ch)[0] not in "LM" else "latin" if "LATIN" in unicodedata.name(ch, "") else "other"
+        if k and kind and k != kind:
+            runs.append((start, text[start:i])); start = i
+        kind = k or kind
+    return runs + [(start, text[start:])]
+
+
 def shape(path, text):
     """[(glyph id, cluster, x advance, x offset, y offset)] in em units, clusters as string indexes."""
     import uharfbuzz as hb
     font, upem = _hb_font(path)
-    buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
-    hb.shape(font, buf)
-    out = tuple((i.codepoint, i.cluster, p.x_advance / upem, p.x_offset / upem, p.y_offset / upem)
-                for i, p in zip(buf.glyph_infos, buf.glyph_positions))
+    out = []
+    for start, run in _script_runs(text):
+        buf = hb.Buffer(); buf.add_str(run); buf.guess_segment_properties()
+        hb.shape(font, buf)
+        out += [(i.codepoint, start + i.cluster, p.x_advance / upem, p.x_offset / upem, p.y_offset / upem)
+                for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
+    out = tuple(out)
     missing = sorted({text[c] for g, c, *_ in out if g == 0})
     if missing:
         print(f"warning: font {path.rsplit('/', 1)[-1]} has no glyph for {missing} in {text!r}")
