@@ -1,0 +1,6 @@
+{"maps": [{"name": "bd", "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson",
+  "projection": {"type": "equirect", "lon0": 90, "lat0": 24}, "keep": ["Bangladesh"],
+  "neighbors": {"source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson",
+    "keep": ["India", "Myanmar", "Nepal", "Bhutan"], "dark": ["India", "Myanmar", "Nepal", "Bhutan"], "clip": [84, 18.5, 96, 29]},
+  "frame": [86.2, 20.0, 94.2, 27.3],
+  "places": {"Paharpur": [25.031, 88.977], "Dhaka": [23.81, 90.41]}}]}

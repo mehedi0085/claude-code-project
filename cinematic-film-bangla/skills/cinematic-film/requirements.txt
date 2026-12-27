@@ -1,0 +1,10 @@
+# Python packages the skill's scripts use:
+#   pip install -r requirements.txt
+# ffmpeg and ffprobe must be on PATH as well.
+uharfbuzz>=0.40       # shapes Bangla, Hindi, Arabic
+fonttools>=4.40        # freezes the condensed Bangla face
+edge-tts>=7.0          # free voices with word times
+skia-python>=87.6     # the film engine (tested with 144.1)
+numpy>=1.24
+pillow>=10
+scipy>=1.10           # optional: faster sound-effects render

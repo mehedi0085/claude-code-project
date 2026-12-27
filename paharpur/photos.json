@@ -1,0 +1,75 @@
+{
+ "grade": "natural",
+ "photos": [
+  {
+   "id": "P01",
+   "what": "পাহাড়পুর বৌদ্ধ বিহার, নওগাঁ",
+   "kind": "photo",
+   "commons": "File:Paharpur Buddhist Monastery.jpg",
+   "file": "P01_Paharpur_Buddhist_Monastery.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Monastery.jpg",
+   "credit": "Hafizur Rahaman",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2010-09-25 14:40:26",
+   "license_ok": true
+  },
+  {
+   "id": "P02",
+   "what": "একই ছবির অংশ: মন্দিরের ইটের দেয়াল",
+   "kind": "photo",
+   "commons": "File:Paharpur Buddhist Monastery.jpg",
+   "file": "P01_Paharpur_Buddhist_Monastery.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Monastery.jpg",
+   "credit": "Hafizur Rahaman",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2010-09-25 14:40:26",
+   "license_ok": true,
+   "crop": [
+    0.33,
+    0.4,
+    0.7,
+    0.6
+   ]
+  },
+  {
+   "id": "P04",
+   "what": "একই ছবির অংশ: ভিত্তির ধ্বংসাবশেষ",
+   "kind": "photo",
+   "commons": "File:Paharpur Buddhist Monastery.jpg",
+   "file": "P01_Paharpur_Buddhist_Monastery.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Monastery.jpg",
+   "credit": "Hafizur Rahaman",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2010-09-25 14:40:26",
+   "license_ok": true,
+   "crop": [
+    0,
+    0.5,
+    0.72,
+    0.98
+   ]
+  },
+  {
+   "id": "P05",
+   "what": "একই ছবির অংশ: ঘাসে ঢাকা কেন্দ্রীয় ঢিবি",
+   "kind": "photo",
+   "commons": "File:Paharpur Buddhist Monastery.jpg",
+   "file": "P01_Paharpur_Buddhist_Monastery.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Monastery.jpg",
+   "credit": "Hafizur Rahaman",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2010-09-25 14:40:26",
+   "license_ok": true,
+   "crop": [
+    0.3,
+    0.3,
+    0.8,
+    0.66
+   ]
+  }
+ ]
+}

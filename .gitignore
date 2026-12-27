@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# packaged plugin (zip of cinematic-film-bangla/)
+*.plugin
+
+# film build output: rebuilt by the skill's scripts
+*/out/
+*/assets/prep/*
+!*/assets/prep/map_*.json
+*/audio/lines/
+*/audio/trimmed/
+*/audio/sfx.wav
+*/audio/mix.m4a
