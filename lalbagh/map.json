@@ -1,0 +1,4 @@
+{"maps": [{"name": "bengal", "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson",
+  "projection": {"type": "equirect", "lon0": 90, "lat0": 24}, "clip": [84, 19, 96, 28.5],
+  "frame": [85.6, 20.4, 93.4, 26.6],
+  "places": {"Rajmahal": [25.05, 87.84], "Dhaka": [23.72, 90.39], "Chattogram": [22.34, 91.83], "Murshidabad": [24.18, 88.27], "Hughli": [22.9, 88.4], "Sutanuti": [22.6, 88.36]}}]}

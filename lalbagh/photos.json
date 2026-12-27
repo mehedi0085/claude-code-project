@@ -2,12 +2,6 @@
  "grade": "natural",
  "photos": [
   {
-   "id": "P01",
-   "what": "কেল্লার পুরো দৃশ্য",
-   "kind": "photo",
-   "commons": "File:Lalbagh Fork.jpg"
-  },
-  {
    "id": "P02",
    "what": "লালবাগের বুরুজ আর নদী, চার্লস ডয়লি, ১৮১৬",
    "kind": "photo",
@@ -20,16 +14,22 @@
    "commons": "File:Tomb of Pari Bibi 1850s.jpg"
   },
   {
-   "id": "P04",
-   "what": "পরী বিবির সমাধি, ১৯৬৭",
-   "kind": "photo",
-   "commons": "File:Bibi Pari tomb.jpg"
-  },
-  {
    "id": "P05",
    "what": "সমাধির ভেতরের কবর, ১৯৬৭",
    "kind": "photo",
    "commons": "File:Pari Bibi tomb.jpg"
+  },
+  {
+   "id": "P01",
+   "what": "কেল্লার পুরো দৃশ্য",
+   "kind": "photo",
+   "commons": "File:Lalbagh Fork.jpg"
+  },
+  {
+   "id": "P04",
+   "what": "পরী বিবির সমাধি, ১৯৬৭",
+   "kind": "photo",
+   "commons": "File:Bibi Pari tomb.jpg"
   },
   {
    "id": "P06",

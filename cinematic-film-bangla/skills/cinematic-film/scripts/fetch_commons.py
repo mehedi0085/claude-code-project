@@ -73,7 +73,19 @@ def info(page):
             "desc": g("ImageDescription")[:160]}
 
 
-IIPROP = dict(prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=3200)
+IIPROP = dict(prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=1920)
+
+
+SIZES = (3840, 1920, 1280, 960, 500, 330, 250)      # the widths Wikimedia renders for everyone; others get 429 for scripts
+
+
+def render_url(d):
+    """The largest standard-width render of a bitmap that is not wider than the file (or 1920 px, enough for a 4K board)."""
+    w = next((s for s in SIZES if s <= min(d["w"] or 0, 1920)), None)
+    m = re.match(r"(https://upload\.wikimedia\.org/wikipedia/commons)/(\w/\w\w/([^/?]+))(?:\?.*)?$", d["url"] or "")
+    if not w or not m or not re.search(r"\.(jpe?g|png)$", m[3], re.I):
+        return None
+    return f"{m[1]}/thumb/{m[2]}/{w}px-{m[3]}"
 
 
 def show(pages):
@@ -129,7 +141,7 @@ def cmd_get(a):
             ok = bool(FREE.search(d["license"] or ""))
             if not ok and not a.allow_nonfree:
                 print(f"{p['id']}: REFUSED, licence {d['license']!r} is not free ({d['source']})"); refused += 1; continue
-            url = d["thumb"] if d["thumb"] and (d["w"] or 0) > 3200 and "svg" not in (d["mime"] or "") else d["url"]
+            url = render_url(d) or d["url"]
             if "svg" in (d["mime"] or ""):
                 url = d["thumb"]
             ext = pathlib.Path(urllib.parse.urlparse(url).path).suffix.lower() or ".jpg"
@@ -140,13 +152,13 @@ def cmd_get(a):
                 except urllib.error.URLError as e:       # thumbnail host blocked or busy: take the original file
                     if url == d["url"] or "svg" in (d["mime"] or ""):
                         raise
-                    print(f"{p['id']}: 3200 px render unavailable ({getattr(e, 'code', '') or 'blocked'}), using the original")
+                    print(f"{p['id']}: standard render unavailable ({getattr(e, 'code', '') or 'blocked'}), using the original")
                     download(d["url"], dst_dir / fname)
             p.update(file=fname, source=d["source"], credit=p.get("credit") or d["credit"], license=d["license"],
                      license_url=d["license_url"], date=d["date"], license_ok=ok)
             print(f"{p['id']}: {fname}  [{d['license']}]  {p['credit'][:50]}", flush=True)
             (proj / "photos.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")   # keep progress if a later one fails
-            time.sleep(1.5)
+            time.sleep(4)
         elif p.get("url"):
             ext = pathlib.Path(urllib.parse.urlparse(p["url"]).path).suffix.lower() or ".jpg"
             fname = f"{p['id']}{ext}"
