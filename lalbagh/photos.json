@@ -121,19 +121,40 @@
    "id": "P13",
    "what": "তাঁতি, ডয়লি, ১৮২৭",
    "kind": "photo",
-   "commons": "File:A Tantee or Indian weaver.jpg"
+   "commons": "File:A Tantee or Indian weaver.jpg",
+   "file": "P13_A_Tantee_or_Indian_weaver.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Tantee_or_Indian_weaver.jpg",
+   "credit": "Sir Charles D'Oyly, 7th Baronet",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "1827",
+   "license_ok": true
   },
   {
    "id": "P14",
    "what": "ঢাকার একাংশ, ডয়লি, ১৮২৬",
    "kind": "photo",
-   "commons": "File:Part of Dacca from the Douillac Nulla.jpg"
+   "commons": "File:Part of Dacca from the Douillac Nulla.jpg",
+   "file": "P14_Part_of_Dacca_from_the_Douillac_Nulla.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Part_of_Dacca_from_the_Douillac_Nulla.jpg",
+   "credit": "Sir Charles D'Oyly, 7th Baronet",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "1826",
+   "license_ok": true
   },
   {
    "id": "P15",
    "what": "সমাধির ভেতর",
    "kind": "photo",
-   "commons": "File:Tomb of Pari Bibi inside.jpg"
+   "commons": "File:Tomb of Pari Bibi inside.jpg",
+   "file": "P15_Tomb_of_Pari_Bibi_inside.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Tomb_of_Pari_Bibi_inside.jpg",
+   "credit": "SabbirAbeir (md sabbir)",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "Taken on 27 September 2016, 13:58:27",
+   "license_ok": true
   },
   {
    "id": "P08",

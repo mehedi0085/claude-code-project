@@ -6,7 +6,8 @@ import pathlib
 
 import skia
 
-from drawn import (Battle, BlankCards, Coin, Corbel, FortPlan, Gate, HammamCut, HandMark, Houses, Medal, NameCard, NightCamp, PlanTag,
+from drawn import (GREEN, Battle, BlankCards, Coin, Corbel, FortPlan, Fountains, Gate, HammamCut, HandMark, Houses, Loom, Marble, Medal,
+                   Mosque, NameCard, NightCamp, OldFort, Pipes, PlanTag, RiverCity,
                    Sheet, SnapString, Strata, Tiles, TombPlan, Tunnel, TunnelMouth, WallScale)
 from engine import (HILITE, MAP_LOOKS, BigText, Card, Counter, Film, GeoMap, Item, PaperDoc, PenMark, Print, Route, Stamp, StringLine,
                     XMarker, draw_label, draw_text, ease_in_out, paint, partial_path, ramp)
@@ -86,6 +87,18 @@ class Part:
         self.film.shot(self.L(i) + lead, x, y, z, rot, **k)
         self.film.shot(self.E(j or i) + tail, x1, y1, z1, -rot * 0.6, **k)
 
+    def pic(self, key, x, y, w, t_in, rot, tag=None, instead=None):
+        """The photo `key` with its Tag (text, x, y, time, size); while there is no such photo, the drawing `instead`."""
+        if key in self.doc.meta:
+            self.add(Print(key, x, y, w, rot=rot, t_in=t_in))
+            if tag:
+                text, tx, ty, tt, size = tag; self.add(Tag(text, tx, ty, tt, size=size, rot=rot))
+        elif instead:
+            item = instead(x, y, t_in)
+            if isinstance(item, Sheet):
+                item.k = 1.04 * w / item.w
+            self.add(item)
+
     def year(self, text, x, y, size, t, **k):
         k.setdefault("hit", 0.4)
         return self.add(BigText(text, x, y, size, t, bar=HILITE, bar_h=1.0, rgb=INK, shadow=False, **k))
@@ -100,7 +113,7 @@ def opening(p):
     film.shot(0.0, 60, -220, 1.12, -1.2, strength=0.75)
     film.shot(E(1), 0, 60, 0.92, -0.6, strength=0.6)
     grave = film.add(Print("P05", GX, 60, 1700, rot=1.4, t_in=L(2) + 0.05))
-    film.add(Tag("পরী বিবির কবর, ১৯৬৭", GX, 970, W(3, "পরী") - 0.1, size=170, rot=1.4))
+    film.add(Tag("পরী বিবির কবর, ১৯৬৭", GX, -400, W(3, "পরী") - 0.1, size=170, rot=1.4))
     film.shot(L(2) + 0.95, GX, 40, 0.74, 0.4)
     film.shot(E(2), GX, 80, 0.8, 0.8)
     film.shot(W(3, "পরী"), GX, 420, 0.98, 0.5)
@@ -154,19 +167,17 @@ CY = -11700                                              # the row above the Ben
 
 def capital(p):
     L, E, W, S = p.L, p.E, p.W, p.S
-    p.add(Print("P13", -4700, CY, 2900, rot=-1.4, t_in=L(11) - 0.1))
-    p.add(Tag("মসলিনের তাঁতি, ১৮২৭", -4700, CY + 760, W(11, "তাঁতিদের"), size=165, rot=-1.4))
+    p.pic("P13", -4700, CY, 2350, L(11) - 0.1, -1.4, ("তাঁতি, ১৮২০-এর দশকের এচিং", -4980, CY - 880, W(11, "তাঁতিদের"), 150), lambda x, y, t: Loom(x, y, t))
     p.hold(11, -4700, CY, 0.92)
-    p.add(Print("P18", -700, CY - 100, 3300, rot=1.0, t_in=L(12) - 0.1))
-    p.add(Tag("পুরোনো ঢাকা, ১৮১৪", -1300, CY - 1100, L(12) + 0.5, size=165, rot=1.0))
+    p.pic("P18", -700, CY - 100, 3300, L(12) - 0.1, 1.0, ("পুরোনো ঢাকা, ১৮১৪", -1300, CY - 1100, L(12) + 0.5, 165),
+          lambda x, y, t: OldFort(x, y, t, W(13, "কেন্দ্রীয়") - 0.2))
     p.add(Tag("পরে: কেন্দ্রীয় কারাগার", -500, CY + 560, W(13, "কেন্দ্রীয়"), size=190, rot=1.0))
     p.hold(12, -700, CY - 100, 0.86, to=(-600, CY - 60, 0.96), j=13)
     p.add(Print("P11", 3700, CY, 3900, rot=-0.8, t_in=L(14) - 0.1))
     p.add(Tag("বড় কাটরা, ১৮২৩ সালের এচিং", 2950, CY + 1000, W(14, "বড়"), size=165, rot=-0.8))
     p.year("১৬৪৪", 2750, CY - 620, 520, W(14, "ষোলোশো") + 0.1, t_out=W(14, "নদীর") + 0.1)
     p.hold(14, 3700, CY + 40, 0.78, to=(3750, CY + 60, 0.92))
-    p.add(Print("P14", 8300, CY + 60, 3900, rot=1.0, t_in=L(15) - 0.1))
-    p.add(Tag("নদী থেকে ঢাকা", 7300, CY - 1020, L(15) + 0.7, size=165, rot=1.0))
+    p.pic("P14", 8300, CY + 60, 3900, L(15) - 0.1, 1.0, ("ঢাকা, ১৮২৬ সালের এচিং", 9000, CY - 960, L(15) + 0.7, 165), RiverCity)
     p.hold(15, 8150, CY + 40, 0.8, to=(8450, CY + 160, 0.94))
     bn = S["bengal"]; c = bn.w((0.004, 0.012))
     p.add(Glow(S["rivers"], W(16, "নদী") - 0.2, L(17)))
@@ -200,8 +211,8 @@ def shaista(p):
     p.year("১৬৬৪", dh[0] - 1500, dh[1] - 420, 620, W(23, "ষোলোশো") + 0.2, t_out=L(25) - 0.2)
     add(XMarker(*dh, "ঢাকা", t_in=W(23, "ঢাকায়") - 0.2, t_out=L(29), size=2.4, label_size=170))
     p.hold(23, dh[0] - 500, dh[1] - 80, 0.72, lead=0.7, strength=0.4)
-    add(Print("P12", -4700, 500, 3300, rot=1.2, t_in=L(24) - 0.1))
-    add(Tag("ছোট কাটরা, ১৮১৭ সালের এচিং", -4700, 1380, W(24, "ছোট") - 0.2, size=165, rot=1.2))
+    p.pic("P12", -4700, 500, 3300, L(24) - 0.1, 1.2, ("ছোট কাটরা, ১৮১৭ সালের এচিং", -4700, 1380, W(24, "ছোট") - 0.2, 165),
+          lambda x, y, t: Card(x, y, 3200, 1700, t, title="ছোট কাটরা", lines=("ধরা হয়, শায়েস্তা খানের আমলে তৈরি",), accent=RED, title_size=480, body_size=210))
     p.hold(24, -4700, 420, 0.8, lead=0.6)
     sea = bn.w((0.016, 0.030))
     p.hold(25, sea[0], sea[1], 0.62, lead=0.65, strength=0.35)
@@ -295,8 +306,7 @@ def build(p):
     add(HammamCut(*cut, L(44) - 0.1, W(44, "চুল্লি") - 0.5, W(45, "পোড়ামাটির"), W(46, "ছাদেও") - 0.2))
     p.hold(44, cut[0], cut[1] + 700, 0.86, to=(cut[0], cut[1] + 720, 0.96), strength=0.5)
     p.film.shot(W(45, "পাইপে"), cut[0], cut[1] + 150, 0.62, 0.0, strength=0.35)
-    add(Print("P10", 25200, RY, 3300, rot=1.1, t_in=W(45, "আলাদা") - 0.3))
-    add(Tag("কেল্লার পানির পথ, আসল ছবি", 25200, RY + 900, W(45, "আলাদা") + 0.2, size=165, rot=1.1))
+    p.pic("P10", 25200, RY, 3300, W(45, "আলাদা") - 0.3, 1.1, ("কেল্লার পানির পথ, আসল ছবি", 25200, RY + 900, W(45, "আলাদা") + 0.2, 165), Pipes)
     p.film.shot(W(45, "আলাদা") + 0.5, 25200, RY, 0.8, 0.4); p.film.shot(E(45) + 0.05, 25200, RY, 0.86, 0.2)
     p.hold(46, cut[0], cut[1] - 500, 0.72, to=(cut[0], cut[1] - 420, 0.64), strength=0.4)
     wx, wy = p.doc.on(dw, 0.60, 0.42)
@@ -304,8 +314,7 @@ def build(p):
     q = plan.at("tank")
     add(Counter(q[0] - 60, q[1] + 60, 560, 72, W(48, "বাহাত্তর") - 0.3, dur=0.9, caption="মিটার", digits="bn", t_out=L(52)))
     p.hold(48, q[0] - 200, q[1] + 200, 0.86, to=(q[0] - 100, q[1] + 180, 1.0), lead=0.75, strength=0.4)
-    add(Print("P08", 28800, -400, 3400, rot=1.2, t_in=L(49) - 0.1))
-    add(Tag("কেল্লার মসজিদ", 28000, -1300, L(49) + 0.6, size=175, rot=1.2))
+    p.pic("P08", 28800, -400, 3400, L(49) - 0.1, 1.2, ("কেল্লার মসজিদ", 28000, -1300, L(49) + 0.6, 175), Mosque)
     p.hold(49, 28800, -400, 0.82, to=(28850, -420, 0.92), lead=0.7)
     add(Gate(33000, -400, L(50) - 0.1, t3=W(51, "তিনতলা") - 0.8, t2=W(51, "ভেতরে") - 0.4))
     add(PlanTag("দক্ষিণ ফটক", 35600, -700, W(50, "ফটক") - 0.1, size=330))
@@ -343,8 +352,7 @@ def pari(p):
     tp = (10300, PZ)
     add(TombPlan(*tp, L(61) - 0.1, W(61, "একটা") - 0.05, W(61, "আটটা") - 0.9, L(67) + 0.7))
     p.hold(61, *tp, 0.62, to=(tp[0], tp[1] + 60, 0.68))
-    add(Print("P15", 6300, PZ, 3000, rot=1.2, t_in=L(62) - 0.1))
-    add(Tag("সমাধির ভেতর", 6300, PZ + 760, W(62, "সাদা") - 0.1, size=165, rot=1.2))
+    p.pic("P15", 6300, PZ, 3000, L(62) - 0.1, 1.2, ("সমাধির ভেতর", 6300, PZ - 780, W(62, "সাদা") - 0.1, 165), Marble)
     p.hold(62, 6300, PZ, 0.84)
     add(Tiles(6300, PY, L(63) - 0.1, W(63, "মোটে") - 0.4, W(64, "বাকিগুলো") - 0.2))
     p.hold(63, 6300, PY, 0.7, to=(6300, PY + 80, 0.76)); p.hold(64, 6300, PY + 60, 0.76, to=(6300, PY + 60, 0.7), lead=0.3)
@@ -499,7 +507,7 @@ def under(p):
     p.year("২৬–২৭", 27600, FY - 700, 900, W(111, "ছাব্বিশ") - 0.05); add(BigText("স্থাপনার চিহ্ন", 27600, FY - 80, 340, W(111, "ছাব্বিশ") + 0.3))
     p.hold(110, FX - 700, FY, 0.46, to=(FX - 700, FY, 0.5), lead=0.8, strength=0.25)
     p.film.shot(W(111, "অনেক"), FX, FY, 0.42, 0.2, strength=0.2); p.film.shot(W(111, "সব") + 0.2, FX + 3300, FY, 0.34, 0.0, strength=0.2); p.film.shot(E(111), 26500, FY - 500, 0.5, -0.2, strength=0.3)
-    add(Print("P09", dx + 9000, yr, 3300, rot=1.1, t_in=L(112) - 0.15)); add(Tag("মুঘল পানির নালা", dx + 8300, yr - 900, L(112) + 0.7, size=170, rot=1.1))
+    p.pic("P09", dx + 9000, yr, 3300, L(112) - 0.15, 1.1, ("মুঘল পানির নালা", dx + 8300, yr - 900, L(112) + 0.7, 170), Fountains)
     p.hold(112, dx + 9000, yr, 0.86, lead=0.8)
     p.hold(113, sx, sy + 100, 0.66, to=(sx, sy + 350, 0.72), lead=0.8)
     p.hold(114, sx, sy + 1900, 0.72, to=(sx + 200, sy + 2150, 0.8))
@@ -514,13 +522,14 @@ def today(p):
     p.hold(116, x0, y0, 0.76, to=(x0, y0 + 100, 0.86), lead=0.9)
     add(Card(x0 + 4600, y0, 3500, 2000, L(117) - 0.1, title="ইউনেস্কো", lines=("সম্ভাব্য তালিকা", "মে ২০২৩"), accent=(52, 104, 160), title_size=520, body_size=300))
     p.hold(117, x0 + 4600, y0, 0.72, to=(x0 + 4600, y0, 0.8))
-    add(Print("P16", x0 + 9000, y0, 2900, rot=1.0, t_in=L(118) - 0.1)); add(Tag("কেল্লার জাদুঘর", x0 + 8500, y0 - 760, W(118, "জাদুঘর") - 0.1, size=165, rot=1.0))
+    p.pic("P16", x0 + 9000, y0, 2900, L(118) - 0.1, 1.0, ("কেল্লার জাদুঘর", x0 + 8500, y0 - 760, W(118, "জাদুঘর") - 0.1, 165),
+          lambda x, y, t: Card(x, y - 60, 3000, 1500, t, title="কেল্লার জাদুঘর", lines=("মুঘল ছবি, মুদ্রা, তলোয়ার",), accent=GREEN, title_size=390, body_size=230))
     p.hold(118, x0 + 9000, y0 + 40, 0.84, to=(x0 + 9000, y0 - 40, 0.98))
     y1 = y0 + 5200
     w = add(Print("P07W", x0 + 7600, y1, 5000, rot=-0.6, t_in=L(119) - 0.1))
     p.year("১৮ একর", x0 + 6200, y1 - 780, 440, W(119, "আঠারো") - 0.05, t_out=L(121))
     p.hold(119, x0 + 7500, y1, 0.6, to=(x0 + 7600, y1 + 120, 0.72), lead=0.8)
-    add(Print("P19", x0 + 1900, y1, 3900, rot=0.9, t_in=L(120) - 0.1))
+    p.pic("P19", x0 + 1900, y1, 3900, L(120) - 0.1, 0.9, None, lambda x, y, t: Print("P01", x, y, 3900, rot=0.9, t_in=t))
     p.hold(120, x0 + 1900, y1, 0.78, to=(x0 + 1950, y1 + 60, 0.88))
     tx, ty = p.doc.on(w, 0.64, 0.52)
     p.hold(121, x0 + 7600, y1 + 500, 0.7, to=(tx, ty, 1.0), lead=0.7, tail=0.2)

@@ -45,6 +45,7 @@ def dome(x, y, w, h):
 class Sheet(Item):
     """A pinned sheet that a drawing sits on; subclasses paint in local units from the middle of the sheet."""
     z = 12
+    k = 1.0                                                   # size on the board; the art keeps its own units
 
     def __init__(self, x, y, w, h, t_in, t_out=None, rot=0.0, rgb=None, note="প্রতীকী", z=None):
         super().__init__(t_in, t_out, z)
@@ -63,7 +64,7 @@ class Sheet(Item):
         if a <= 0:
             return
         w, h = self.w, self.h
-        c.save(); c.translate(self.x, self.y); c.rotate(self.rot + 2 * lift); c.scale(s, s)
+        c.save(); c.translate(self.x, self.y); c.rotate(self.rot + 2 * lift); c.scale(s * self.k, s * self.k)
         off = 18 + 70 * lift
         c.drawRect(R(-w / 2 + off * 0.4, -h / 2 + off, w, h), paint((0, 0, 0), 0.55 * a, blur=22 + 50 * lift))
         if a < 0.999:
@@ -79,7 +80,7 @@ class Sheet(Item):
         self.art(c, res, t)
         c.restore()
         if self.note:
-            draw_text(c, res, self.note, w / 2 - 90, -h / 2 + 190, 118, "labelm", CREAM if self.rgb else INK, 0.7, 0, "right")
+            draw_text(c, res, self.note, w / 2 - 90, -h / 2 + 190, 118, "labelm", CREAM if self.rgb and sum(self.rgb) < 400 else INK, 0.75, 0, "right")
         c.restore()
         draw_pin(c, 0, -h / 2 + 70, r=40)
         c.restore()
@@ -750,3 +751,181 @@ class Strata(Sheet):
             c.restore()
             draw_label(c, res, name, -1500, y + 330, u, size=290)
         draw_text(c, res, "স্তরের ছবি প্রতীকী", 2560, 3380, 170, "labelm", CREAM, 0.8, 0, "right")
+
+
+# ---- drawings that stand in while a photograph is not available; scene.py picks the photo when it is there
+class Loom(Sheet):
+    """Muslin on a pit loom: warp threads, a shuttle, and cloth that grows a row with each pass."""
+
+    def __init__(self, x, y, t_in):
+        super().__init__(x, y, 4400, 2900, t_in, rot=-1.0, rgb=(84, 52, 38))
+
+    def art(self, c, res, t):
+        u = t - self.t_in; top, bot = -1000, 1150; edge = bot - 420 - 240 * u
+        for i in range(97):
+            x = -1440 + i * 30
+            c.drawLine(x, top, x, edge, paint((240, 230, 208), 0.5 + 0.25 * (i % 2), stroke=6))
+        c.drawRect(R(-1450, edge, 2900, bot - edge), paint((246, 238, 220), 0.93))
+        for k in range(int((bot - edge) / 150)):
+            for i in range(13):
+                cx, cy = -1320 + i * 220 + 110 * (k % 2), bot - 100 - k * 150
+                for h in range(4):
+                    c.save(); c.translate(cx, cy); c.rotate(90 * h); c.drawOval(R(-13, -46, 26, 40), paint((196, 150, 84), 0.75)); c.restore()
+        for y in (top - 80, bot):
+            c.drawRect(R(-1700, y, 3400, 110), paint((150, 98, 58))); c.drawRect(R(-1700, y, 3400, 110), paint(INK, 0.6, stroke=10))
+        for x in (-1700, 1590):
+            c.drawRect(R(x, top - 80, 110, bot - top + 190), paint((128, 80, 46)))
+        c.drawRect(R(-1560, edge - 260, 3120, 70), paint((172, 118, 72)))
+        s = math.sin(u * 4.2) * 1250; p = skia.Path()
+        p.moveTo(s - 230, edge - 60); p.quadTo(s, edge - 150, s + 230, edge - 60); p.quadTo(s, edge + 30, s - 230, edge - 60); p.close()
+        c.drawLine(s, edge - 60, 1450 if math.cos(u * 4.2) > 0 else -1450, edge - 10, paint((250, 244, 226), 0.9, stroke=8))
+        c.drawPath(p, paint((226, 172, 96))); c.drawPath(p, paint(INK, 0.8, stroke=10)); c.drawOval(R(s - 90, edge - 90, 180, 60), paint((250, 244, 226)))
+
+
+class OldFort(Sheet):
+    """An old fort whose gate is barred when the place becomes a jail."""
+
+    def __init__(self, x, y, t_in, t_bars):
+        super().__init__(x, y, 4800, 2900, t_in, rot=0.8, rgb=(206, 186, 150))
+        self.tb = t_bars
+
+    def art(self, c, res, t):
+        b = ease_in_out(ramp(t, self.tb, 0.8)); wall, dark = mix((176, 96, 62), (120, 108, 104), b), mix((124, 60, 40), (76, 70, 70), b)
+        c.drawRect(R(-2400, -1450, 4800, 2900), paint(mix((222, 200, 156), (150, 148, 146), b)))
+        c.drawCircle(1500, -820, 250, paint((250, 236, 190), 0.9 * (1 - 0.6 * b)))
+        c.drawRect(R(-2400, 900, 4800, 600), paint(mix((134, 124, 84), (98, 96, 88), b)))
+        c.drawRect(R(-2100, -300, 4200, 1200), paint(wall))
+        for i in range(17):
+            c.drawPath(arch(-1975 + i * 247, -295, 190, 170), paint(wall))
+        for x in (-1950, 1950):
+            c.drawRRect(skia.RRect.MakeRectXY(R(x - 330, -620, 660, 1520), 60, 60), paint(dark))
+            for i in range(3):
+                c.drawPath(arch(x - 220 + 220 * i, -610, 180, 170), paint(dark))
+        c.drawRect(R(-640, -760, 1280, 1660), paint(mix(BRICK2, (138, 126, 122), b)))
+        for i in range(5):
+            c.drawPath(arch(-520 + 260 * i, -755, 210, 180), paint(mix(BRICK2, (138, 126, 122), b)))
+        c.drawPath(arch(0, 900, 820, 1240), paint((34, 26, 24)))
+        if b > 0:
+            c.save(); c.clipPath(arch(0, 900, 820, 1240), True)
+            for i in range(9):
+                c.drawLine(-380 + 95 * i, -420, -380 + 95 * i, -420 + 1340 * b, paint((156, 158, 164), 1, stroke=34))
+            for y in (150, 560):
+                if -420 + 1340 * b > y:
+                    c.drawLine(-420, y, 420, y, paint((156, 158, 164), 1, stroke=34))
+            c.restore()
+
+
+class RiverCity(Sheet):
+    """Country boats going up to a city on the bank."""
+
+    def __init__(self, x, y, t_in):
+        super().__init__(x, y, 5200, 3000, t_in, rot=0.8, rgb=(206, 186, 150))
+
+    def boat(self, c, x, y, k, sail):
+        c.save(); c.translate(x, y); c.scale(k, k); p = skia.Path()
+        p.moveTo(-520, -110); p.quadTo(-330, 90, 0, 90); p.quadTo(330, 90, 560, -170); p.quadTo(250, -10, 0, -10); p.quadTo(-300, -10, -520, -110); p.close()
+        c.drawPath(arch(-120, 0, 420, 210), paint((186, 142, 84))); c.drawPath(p, paint((58, 38, 28)))
+        if sail:
+            c.drawLine(150, 0, 150, -760, paint((58, 38, 28), 1, stroke=20)); q = skia.Path()
+            q.moveTo(150, -740); q.quadTo(560, -420, 160, -100); q.close(); c.drawPath(q, paint((184, 72, 44)))
+        c.drawCircle(-420, -290, 44, paint((40, 28, 24))); c.drawRRect(skia.RRect.MakeRectXY(R(-462, -250, 84, 180), 34, 34), paint((40, 28, 24)))
+        c.drawLine(-440, -200, -640, 120, paint((58, 38, 28), 1, stroke=16)); c.restore()
+
+    def art(self, c, res, t):
+        u = t - self.t_in; far = (150, 112, 88)
+        c.drawRect(R(-2600, -1500, 5200, 1500), paint((232, 206, 158))); c.drawCircle(-1500, -760, 260, paint((250, 236, 196)))
+        for i, (w, h) in enumerate(((620, 420), (420, 620), (760, 360), (380, 700), (640, 460), (520, 560), (700, 380), (460, 600))):
+            x = -2600 + i * 660; c.drawRect(R(x, -h, w, h + 20), paint(mix(far, BRICK, 0.12 * (i % 3))))
+            c.drawPath(dome(x + w / 2, -h, w * 0.45, 240) if i % 2 else arch(x + w / 2, 0, 200, 260), paint(mix(far, (90, 60, 48), 0.35)))
+        c.drawRect(R(-2600, 0, 5200, 1500), paint((92, 146, 152)))
+        for i in range(46):
+            x = -2600 + ((i * 827 + u * 60) % 5200); y = 60 + (i * 211) % 1400
+            c.drawLine(x, y, x + 130 + i % 4 * 40, y, paint((214, 232, 228), 0.45, stroke=10))
+        for x0, y, k, sail, v in ((-1700, 330, 0.62, 1, 90), (900, 260, 0.5, 0, 70), (-500, 700, 1.0, 1, 130), (-2500, 1000, 1.15, 0, 170)):
+            self.boat(c, x0 + v * u, y + 14 * math.sin(u * 2 + x0), k, sail)
+
+
+class Mosque(Sheet):
+    """The three-domed mosque, west in the plan."""
+
+    def __init__(self, x, y, t_in):
+        super().__init__(x, y, 4600, 2900, t_in, rot=1.0, rgb=(206, 186, 150))
+
+    def art(self, c, res, t):
+        c.drawRect(R(-2300, -1450, 4600, 2900), paint((176, 206, 214))); c.drawRect(R(-2300, 850, 4600, 700), paint(GREEN))
+        wall = (206, 128, 96)
+        for i, (x, w) in enumerate(((-920, 700), (0, 920), (920, 700))):
+            u = ease_out_cubic(ramp(t, self.t_in + 0.9 + 0.35 * i, 0.5))
+            c.save(); c.clipRect(R(x - 700, -330 - 900 * u, 1400, 900 * u + 4)); c.drawRect(R(x - w * 0.42, -470, w * 0.84, 150), paint(BRICK))
+            c.drawPath(dome(x, -460, w * 0.86, w * 0.68), paint((236, 224, 200))); c.drawLine(x, -460 - w * 0.68, x, -560 - w * 0.68, paint(GOLD, 1, stroke=22)); c.restore()
+        c.drawRect(R(-1550, -330, 3100, 1180), paint(wall)); c.drawRect(R(-1600, -380, 3200, 90), paint(BRICK))
+        for x, w, h in ((-920, 480, 820), (0, 620, 980), (920, 480, 820)):
+            c.drawRect(R(x - w * 0.72, 850 - h * 1.1, w * 1.44, h * 1.1), paint((222, 150, 116))); c.drawPath(arch(x, 850, w, h), paint((78, 42, 30)))
+        for x in (-1600, 1600):
+            c.drawRect(R(x - 90, -640, 180, 1490), paint(BRICK)); c.drawPath(dome(x, -640, 230, 230), paint((236, 224, 200)))
+
+
+class Fountains(Sheet):
+    """The garden channel with its fountains playing."""
+
+    def __init__(self, x, y, t_in):
+        super().__init__(x, y, 4600, 2900, t_in, rot=1.0, rgb=(206, 186, 150))
+
+    def art(self, c, res, t):
+        u = t - self.t_in
+        c.drawRect(R(-2300, -1450, 4600, 1000), paint((188, 212, 216))); c.drawRect(R(-2300, -450, 4600, 2000), paint(GREEN))
+        c.drawRect(R(-560, -800, 1120, 370), paint(BRICK2)); c.drawPath(dome(0, -800, 520, 380), paint((60, 60, 58)))
+        for x in (-560, 560):
+            c.drawRect(R(x - 60, -1000, 120, 570), paint(BRICK)); c.drawPath(dome(x, -1000, 170, 150), paint((236, 224, 200)))
+        p = skia.Path(); p.moveTo(-170, -430); p.lineTo(170, -430); p.lineTo(1150, 1500); p.lineTo(-1150, 1500); p.close()
+        c.drawPath(p, paint((224, 206, 170), 1, stroke=110)); c.drawPath(p, paint((84, 150, 164)))
+        for i, (y, k) in enumerate(((-250, 0.3), (60, 0.5), (500, 0.78), (1080, 1.15))):
+            g = ease_out_cubic(ramp(u, 0.5 + 0.18 * i, 0.6)); h = 620 * k * g * (1 + 0.05 * math.sin(u * 7 + i))
+            c.drawOval(R(-260 * k, y - 60 * k, 520 * k, 120 * k), paint((226, 242, 242), 0.55 * g, stroke=14 * k))
+            for j in range(-3, 4):
+                q = skia.Path(); q.moveTo(0, y); q.cubicTo(j * 26 * k, y - h * 1.25, j * 74 * k, y - h * 1.1, j * 86 * k, y)
+                c.drawPath(q, paint((240, 250, 250), 0.85 * g, stroke=15 * k))
+            c.drawRect(R(-26 * k, y - 60 * k, 52 * k, 70 * k), paint((150, 98, 62)))
+        for x in (-1750, -1250, 1250, 1750):
+            c.drawRect(R(x - 22, 160, 44, 260), paint((92, 62, 40))); c.drawCircle(x, 60, 200, paint((84, 112, 62))); c.drawCircle(x + 60, -60, 130, paint((110, 140, 78)))
+
+
+class Pipes(Sheet):
+    """Two clay pipes cut open, one with cold water and one with hot."""
+
+    def __init__(self, x, y, t_in):
+        super().__init__(x, y, 4200, 2700, t_in, rot=1.0, rgb=(118, 92, 66))
+
+    def art(self, c, res, t):
+        u = t - self.t_in
+        for i in range(50):
+            c.drawCircle(-2050 + (i * 613) % 4100, -1300 + (i * 379) % 2600, 16 + i % 5 * 7, paint((96, 72, 50), 0.8))
+        for y, rgb, name, tag in ((-560, (52, 122, 190), "ঠান্ডা", (40, 100, 160)), (620, (214, 62, 36), "গরম", (190, 50, 30))):
+            c.drawRect(R(-2200, y - 330, 4400, 660), paint((150, 74, 44))); c.drawRect(R(-2200, y - 230, 4400, 460), paint(mix(rgb, (0, 0, 0), 0.45)))
+            c.drawRect(R(-2200, y - 120, 4400, 350), paint(rgb))
+            for i in range(16):
+                x = -2200 + (i * 300 + u * 900) % 4500
+                c.drawLine(x, y - 40 + 70 * (i % 4), x + 190, y - 40 + 70 * (i % 4), paint((250, 250, 250), 0.4, stroke=16))
+            for x in (-1500, 0, 1500):
+                c.drawRect(R(x - 70, y - 400, 140, 170), paint((186, 104, 66))); c.drawRect(R(x - 70, y + 230, 140, 170), paint((186, 104, 66)))
+            draw_label(c, res, name, -900, y - 20, 1, size=330, rgb=tag)
+
+
+class Marble(Sheet):
+    """A white marble wall with niches."""
+
+    def __init__(self, x, y, t_in):
+        super().__init__(x, y, 4200, 2700, t_in, rot=1.0, rgb=(222, 220, 214))
+
+    def art(self, c, res, t):
+        for j in range(3):
+            for i in range(5):
+                r = R(-2100 + i * 840, -1350 + j * 900, 832, 892); c.drawRect(r, paint(((238, 236, 231), (230, 228, 223))[(i + j) % 2]))
+                c.save(); c.clipRect(r); p = skia.Path(); x, y = r.left(), r.top() + 200 + 137 * ((i * 3 + j) % 4); p.moveTo(x, y)
+                p.cubicTo(x + 260, y + 210, x + 420, y - 160, x + 840, y + 240); c.drawPath(p, paint((150, 152, 158), 0.45, stroke=14))
+                p.offset(60, 170); c.drawPath(p, paint((170, 172, 178), 0.35, stroke=7)); c.restore()
+        for x in (-1250, 0, 1250):
+            c.drawPath(arch(x, 1000, 860, 1750), paint((206, 204, 198))); c.drawPath(arch(x, 1000, 860, 1750), paint((250, 249, 246), 1, stroke=44))
+            c.drawPath(arch(x, 1000, 600, 1330), paint((188, 187, 182))); c.drawPath(arch(x, 1000, 600, 1330), paint((244, 243, 239), 1, stroke=22))
+        g = ((t - self.t_in) * 1500) % 6000 - 3000
+        q = skia.Path(); q.moveTo(g, -1400); q.lineTo(g + 420, -1400); q.lineTo(g - 380, 1400); q.lineTo(g - 800, 1400); q.close(); c.drawPath(q, paint((255, 255, 255), 0.35, blur=60))
