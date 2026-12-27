@@ -25,7 +25,13 @@
    "license": "Public domain",
    "license_url": "",
    "date": "1850sdate QS:P,+1850-00-00T00:00:00Z/8",
-   "license_ok": true
+   "license_ok": true,
+   "crop": [
+    0.077,
+    0.077,
+    0.922,
+    0.872
+   ]
   },
   {
    "id": "P05",
@@ -38,7 +44,13 @@
    "license": "Public domain",
    "license_url": "",
    "date": "1967",
-   "license_ok": true
+   "license_ok": true,
+   "crop": [
+    0.0,
+    0.02,
+    1.0,
+    0.965
+   ]
   },
   {
    "id": "P01",

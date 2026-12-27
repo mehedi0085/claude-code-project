@@ -149,7 +149,9 @@ def cmd_get(a):
             if not have or a.force:
                 try:                             # an existing file only gets its credit and licence filled in
                     download(url, dst_dir / fname)
-                except urllib.error.URLError as e:       # thumbnail host blocked or busy: take the original file
+                except urllib.error.URLError as e:       # no such render: take the original file
+                    if getattr(e, "code", None) in (429, 503):       # busy: the original is heavier, so stop instead
+                        sys.exit("Wikimedia is busy. Finished images are kept; run the same command again in about 10 minutes.")
                     if url == d["url"] or "svg" in (d["mime"] or ""):
                         raise
                     print(f"{p['id']}: standard render unavailable ({getattr(e, 'code', '') or 'blocked'}), using the original")
@@ -158,7 +160,7 @@ def cmd_get(a):
                      license_url=d["license_url"], date=d["date"], license_ok=ok)
             print(f"{p['id']}: {fname}  [{d['license']}]  {p['credit'][:50]}", flush=True)
             (proj / "photos.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")   # keep progress if a later one fails
-            time.sleep(4)
+            time.sleep(15)
         elif p.get("url"):
             ext = pathlib.Path(urllib.parse.urlparse(p["url"]).path).suffix.lower() or ".jpg"
             fname = f"{p['id']}{ext}"
