@@ -446,17 +446,17 @@ def revolt(p):
     add(Tag("কেল্লা, ১৯৬৭ সালের ছবি", gx - 700, VY - 960, L(91) + 0.9, size=150, rot=-0.9))
     p.hold(91, gx, VY, 0.8, to=(gx, VY + 20, 0.9), lead=0.75)
     add(Counter(VX - 900, VZ + 250, 1000, 90, W(92, "নব্বই") - 0.35, dur=0.6, caption="ব্রিটিশ পক্ষ", digits="bn", rgb=(150, 186, 226)))
-    add(Counter(VX + 1500, VZ + 250, 1000, 200, W(92, "দুইশো") - 0.35, dur=0.6, caption="সিপাহি", digits="bn", rgb=(240, 120, 96)))
-    p.hold(92, VX + 200, VZ + 50, 0.78, lead=0.75)
+    add(Counter(VX + 1500, VZ + 250, 1000, 200, W(92, "দুইশো") - 0.5, dur=0.6, caption="সিপাহি", digits="bn", rgb=(240, 120, 96)))
+    p.hold(92, VX + 200, VZ + 50, 0.78, lead=0.75, tail=0.35)
     bx = VX + 6700
     add(Battle(bx, VZ, L(93) - 0.1, W(93, "দাঁড়িয়ে") - 0.4, W(93, "দুটো") - 0.2, W(95, "কামানের")))
-    p.film.shot(L(93) + 0.65, bx, VZ - 300, 0.58, 0.2, strength=0.3); p.film.shot(W(93, "দুটো"), bx, VZ - 200, 0.66, 0.0, strength=0.4); p.film.shot(E(93), bx, VZ - 160, 0.7, 0.0, strength=0.4)
+    p.film.shot(L(93) + 0.9, bx, VZ - 300, 0.58, 0.2, strength=0.3); p.film.shot(W(93, "দুটো"), bx, VZ - 200, 0.66, 0.0, strength=0.4); p.film.shot(E(93), bx, VZ - 160, 0.7, 0.0, strength=0.4)
     add(Stamp("প্রতিরোধ", bx, VZ + 620, size=560, rot=-7, rgb=RED, t_in=W(94, "ছাড়লেন") - 0.05, t_out=L(95) - 0.3)); film.shake(W(94, "শুরু"), 16, 0.6); film.cue("boom", W(94, "শুরু"), 0.6)
     p.hold(94, bx, VZ + 200, 0.62, lead=0.4, strength=0.4)
     p.film.shot(L(95) + 0.5, bx, VZ + 450, 0.8, 0.2, strength=0.4); p.film.shot(W(95, "কিশোর"), bx, VZ + 180, 0.95, 0.0, strength=0.4)
     kx = VX + 11900
     add(Counter(kx, VZ + 100, 1000, 17, W(95, "সতেরো") - 0.5, dur=0.6, caption="বছর · আর্থার মেয়ো", digits="bn"))
-    p.film.shot(W(95, "সতেরো") - 0.15, kx, VZ - 100, 0.8, 0.2); p.film.shot(E(95) + 0.05, kx, VZ - 90, 0.84, 0.1)
+    p.film.shot(W(95, "সতেরো") - 0.7, bx, VZ + 100, 1.0, 0.0, strength=0.4); p.film.shot(W(95, "সতেরো") - 0.05, kx, VZ - 100, 0.8, 0.2); p.film.shot(E(95) + 0.05, kx, VZ - 90, 0.84, 0.1)
     add(Medal(kx, VZ + 4200, L(96) - 0.1)); add(Tag("ভিক্টোরিয়া ক্রস", kx + 2650, VZ + 4150, W(96, "বীরত্বের") - 0.2, size=300, rot=0.0))
     p.hold(96, kx + 1150, VZ + 4250, 0.66)
     add(BlankCards(VX - 900, VQ, 7, L(97) + 0.1))
@@ -595,4 +595,5 @@ def build_film(doc):
     for part in (opening, capital, shaista, prince, build, pari, leaves, ruin, revolt, under, today):
         part(p)
     film.fade_in, film.fade_out = 1.0, 1.4
+    film.room_tone = [[doc.E(125) - 0.4, doc.duration - 0.6]]
     return film
