@@ -1,0 +1,8 @@
+cond.ttf: Bebas Neue, SIL Open Font License 1.1, from https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/BebasNeue-Regular.ttf
+hand.ttf: Homemade Apple, Apache License 2.0, from https://raw.githubusercontent.com/google/fonts/main/apache/homemadeapple/HomemadeApple-Regular.ttf
+cond_bn.ttf: Anek Bangla Condensed ExtraBold, SIL Open Font License 1.1, from https://raw.githubusercontent.com/google/fonts/main/ofl/anekbangla/AnekBangla%5Bwdth,wght%5D.ttf
+label_bn.ttf: Hind Siliguri Bold, SIL Open Font License 1.1, from https://raw.githubusercontent.com/google/fonts/main/ofl/hindsiliguri/HindSiliguri-Bold.ttf
+labelm_bn.ttf: Hind Siliguri SemiBold, SIL Open Font License 1.1, from https://raw.githubusercontent.com/google/fonts/main/ofl/hindsiliguri/HindSiliguri-SemiBold.ttf
+serif_bn.ttf: Tiro Bangla, SIL Open Font License 1.1, from https://raw.githubusercontent.com/google/fonts/main/ofl/tirobangla/TiroBangla-Regular.ttf
+mono_bn.ttf: Tiro Bangla, SIL Open Font License 1.1, from https://raw.githubusercontent.com/google/fonts/main/ofl/tirobangla/TiroBangla-Regular.ttf
+hand_bn.ttf: Galada, SIL Open Font License 1.1, from https://raw.githubusercontent.com/google/fonts/main/ofl/galada/Galada-Regular.ttf

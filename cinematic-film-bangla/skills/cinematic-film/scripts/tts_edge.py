@@ -3,7 +3,7 @@
 
   pip install edge-tts
   python3 tts_edge.py --project my-film                              # bn-BD male voice when the script is Bangla
-  python3 tts_edge.py --project my-film --voice bn-BD-NabanitaNeural --rate -5%
+  python3 tts_edge.py --project my-film --voice bn-BD-NabanitaNeural --rate=-5%
   python3 tts_edge.py --list bn
 
 No key, no account, no cost. Needs internet access to speech.platform.bing.com. It is an unofficial client
