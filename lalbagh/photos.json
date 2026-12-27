@@ -115,7 +115,13 @@
    "license": "CC BY-SA 4.0",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "date": "1823-01-01",
-   "license_ok": true
+   "license_ok": true,
+   "crop": [
+    0.134,
+    0.09,
+    0.868,
+    0.81
+   ]
   },
   {
    "id": "P13",
@@ -128,7 +134,13 @@
    "license": "Public domain",
    "license_url": "",
    "date": "1827",
-   "license_ok": true
+   "license_ok": true,
+   "crop": [
+    0,
+    0,
+    1,
+    0.95
+   ]
   },
   {
    "id": "P14",
