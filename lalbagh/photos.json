@@ -5,25 +5,53 @@
    "id": "P02",
    "what": "লালবাগের বুরুজ আর নদী, চার্লস ডয়লি, ১৮১৬",
    "kind": "photo",
-   "commons": "File:Bastion of the Lal Bagh, Dacca (Charles D'Oyly).jpg"
+   "commons": "File:Bastion of the Lal Bagh, Dacca (Charles D'Oyly).jpg",
+   "file": "P02_Bastion_of_the_Lal_Bagh_Dacca_Charles_D_Oyly_.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Bastion_of_the_Lal_Bagh,_Dacca_(Charles_D%27Oyly).jpg",
+   "credit": "Sir Charles D'Oyly, 7th Baronet",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "1816",
+   "license_ok": true
   },
   {
    "id": "P03",
    "what": "পরী বিবির সমাধি, ১৮৫০-এর দশক",
    "kind": "photo",
-   "commons": "File:Tomb of Pari Bibi 1850s.jpg"
+   "commons": "File:Tomb of Pari Bibi 1850s.jpg",
+   "file": "P03_Tomb_of_Pari_Bibi_1850s.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Tomb_of_Pari_Bibi_1850s.jpg",
+   "credit": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "1850sdate QS:P,+1850-00-00T00:00:00Z/8",
+   "license_ok": true
   },
   {
    "id": "P05",
    "what": "সমাধির ভেতরের কবর, ১৯৬৭",
    "kind": "photo",
-   "commons": "File:Pari Bibi tomb.jpg"
+   "commons": "File:Pari Bibi tomb.jpg",
+   "file": "P05_Pari_Bibi_tomb.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Pari_Bibi_tomb.jpg",
+   "credit": "Roger Gwynn",
+   "license": "Public domain",
+   "license_url": "",
+   "date": "1967",
+   "license_ok": true
   },
   {
    "id": "P01",
    "what": "কেল্লার পুরো দৃশ্য",
    "kind": "photo",
-   "commons": "File:Lalbagh Fork.jpg"
+   "commons": "File:Lalbagh Fork.jpg",
+   "file": "P01_Lalbagh_Fork.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Lalbagh_Fork.jpg",
+   "credit": "Mushfiqur Rahman Abir",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "date": "2020-03-05 10:57:00",
+   "license_ok": true
   },
   {
    "id": "P04",

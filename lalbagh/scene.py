@@ -76,11 +76,11 @@ def build_film(doc):
     # 1-3 ------------------------------------------------------------------ a death in Dhaka
     tomb = film.add(Print("P03", 0, 0, 3200, rot=-1.0, t_in=0.0, sfx=False))
     film.add(Tag("ছবি: ১৮৫০-এর দশক", -900, -930, 0.7, size=130, rot=-1.0))
-    film.add(BigText("১৬৮৪", 0, 420, 1150, W(1, "ষোলোশো") - 0.05, t_out=L(2) + 0.25, bar=HILITE, bar_h=1.0, rgb=INK, shadow=False, hit=0.5))
+    film.add(BigText("১৬৮৪", 0, 620, 760, W(1, "ষোলোশো") - 0.05, t_out=L(2) + 0.25, bar=HILITE, bar_h=1.0, rgb=INK, shadow=False, hit=0.5))
     film.shot(0.0, 60, -220, 1.12, -1.2, strength=0.75)
     film.shot(E(1), 0, 60, 0.92, -0.6, strength=0.6)
     grave = film.add(Print("P05", GX, 60, 1700, rot=1.4, t_in=L(2) + 0.05))
-    film.add(Tag("পরী বিবির কবর, ১৯৬৭", GX, 800, W(3, "পরী") - 0.1, size=170, rot=1.4))
+    film.add(Tag("পরী বিবির কবর, ১৯৬৭", GX, 970, W(3, "পরী") - 0.1, size=170, rot=1.4))
     film.shot(L(2) + 0.95, GX, 40, 0.74, 0.4)
     film.shot(E(2), GX, 80, 0.8, 0.8)
     film.shot(W(3, "পরী"), GX, 420, 0.98, 0.5)
@@ -100,11 +100,11 @@ def build_film(doc):
     # 7 -------------------------------------------------------------------- title
     film.cue("riser", L(7) - 1.0, 0.45, dur=1.0)
     film.add(Print("P01", TX, TY, 5200, rot=0.6, t_in=E(6) + 0.1, pin=False))
-    film.add(BigText("লালবাগ কেল্লা", TX, TY + 250, 1000, W(7, "লালবাগ") - 0.05, bar=HILITE, bar_h=1.0, rgb=INK, shadow=False, hit=0.6))
-    film.add(BigText("এক অসমাপ্ত দুর্গের গল্প", TX, TY + 960, 400, W(7, "কেল্লা") + 0.3, bar=INK, bar_h=1.0, shadow=False))
+    film.add(BigText("লালবাগ কেল্লা", TX, TY + 800, 860, W(7, "লালবাগ") - 0.05, bar=HILITE, bar_h=1.0, rgb=INK, shadow=False, hit=0.6))
+    film.add(BigText("এক অসমাপ্ত দুর্গের গল্প", TX, TY + 1310, 330, W(7, "কেল্লা") + 0.3, t_out=L(8) - 0.45, bar=INK, bar_h=1.0, shadow=False))
     film.cue("boom", W(7, "লালবাগ"), 0.5)
-    film.shot(L(7) + 0.15, TX, TY + 160, 0.68, 0.5, strength=0.45)
-    film.shot(L(8) - 0.3, TX, TY + 200, 0.74, 0.2, strength=0.45)
+    film.shot(L(7) + 0.15, TX, TY + 330, 0.68, 0.5, strength=0.45)
+    film.shot(L(8) - 0.3, TX, TY + 340, 0.71, 0.2, strength=0.45)
 
     # 8 -------------------------------------------------------------------- back in time along the string
     bn = film.add(GeoMap(doc.map("bengal"), 60000, origin=(MX, MY), look=LAND))
